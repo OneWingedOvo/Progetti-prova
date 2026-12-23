@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Salto da fermo</title>
+<meta name="claude:search" content="App per misurare quanto si salta in alto da fermi usando solo il video del telefono. Si registra o si sceglie un video, l'app trova stacco e atterraggio e calcola l'altezza dal tempo di volo. I tentativi restano segnati su un muro graduato color pista di atletica. Vertical jump test, countermovement jump, CMJ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b8371f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <section class="wall">
+    <header><h1>Salto da fermo</h1>
+      <div class="seg" id="filter" role="group" aria-label="Tipo di salto da mostrare">
+        <button data-t="libere" aria-pressed="true">Braccia libere</button><button data-t="fianchi" aria-pressed="false">Mani sui fianchi</button>
+      </div></header>
+    <div class="seg" id="mode" role="group" aria-label="Da dove si misura"><button data-m="volo" aria-pressed="true">Dallo stacco</button><button data-m="tot" aria-pressed="false">Da in piedi (stima)</button></div>
+    <div class="score" id="score"></div>
+    <div class="board" id="board"></div>
+    <div class="go">
+      <button class="main" id="pick">Scegli un video al rallentatore</button>
+      <button class="alt" id="rec">Registra ora</button>
+      <input type="file" id="file" accept="video/*,.mov,.mp4" hidden>
+    </div>
+    <p class="note">Il video resta sul telefono: non viene caricato da nessuna parte.</p>
+  </section>
+
+  <section class="how">
+    <h2>Come sistemare il telefono</h2>
+    <svg viewBox="0 0 640 270" role="img" aria-label="Telefono appoggiato in verticale vicino a terra, a due o tre metri da una persona che salta. Tutto il corpo è nell'inquadratura.">
+      <path d="M76 214 510 22V236H76Z" fill="var(--beam)"/>
+      <path d="M0 236H640" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M54 234 80 206l8 28Z" fill="var(--ink)"/><rect x="62" y="170" width="13" height="66" rx="4" fill="var(--track)" transform="rotate(-6 68 236)"/>
+      <ellipse cx="470" cy="238" rx="52" ry="6" fill="var(--shade)"/>
+      <g fill="none" stroke="var(--track)" stroke-linecap="round" stroke-linejoin="round"><path d="M470 86v52" stroke-width="30"/><path d="m463 146-3 28-2 26m19-54 4 28 1 26" stroke-width="14"/><path d="M458 200l-7 8m31-8 7 8" stroke-width="10"/><path d="m456 82-15-24 5-28m38 52 15-24-5-28" stroke-width="10"/></g>
+      <circle cx="470" cy="50" r="17" fill="var(--track)"/>
+      <path d="M84 256H456M84 250v12M456 250v12" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="196" y="238" width="148" height="32" fill="var(--bg)"/><text x="270" y="265" text-anchor="middle">2–3 metri</text>
+      
+    </svg>
+    <div class="cols">
+      <div><h3>Prima</h3><p>Telefono fermo, in verticale, appoggiato in basso. Devi starci tutto, piedi e testa, anche in volo. La distanza esatta non conta: serve solo a tenerti nell'inquadratura.</p></div>
+      <div><h3>Durante</h3><p>Resta fermo un secondo, poi salta. Atterra sulle punte con le gambe distese, come allo stacco: se pieghi le ginocchia in aria, il volo dura di più e il numero si gonfia. Puoi fare più salti nello stesso video.</p></div>
+      <div><h3>Dopo</h3><p>L'app propone il fotogramma di stacco e quello di atterraggio. Controllali: un solo fotogramma sbagliato cambia il risultato.</p></div>
+    </div>
+    <h2>Il rallentatore è molto più preciso</h2>
+    <p>Quanto sposta il risultato un errore di un solo fotogramma, su un salto di circa 30 cm:</p>
+    <div class="bars" id="bars"></div>
+    <p>Per il rallentatore registra con la fotocamera del telefono e poi scegli il video da qui. «Registra ora» è più comodo, ma di solito si ferma a 30 o 60 fotogrammi al secondo.</p>
+    <details><summary>Come viene calcolata l'altezza</summary><p>Un corpo in volo sale e scende sempre allo stesso modo, quindi basta sapere per quanto tempo i piedi restano staccati da terra: altezza = 9,81 × tempo² ÷ 8. È il metodo delle app usate nella ricerca sportiva. </p><p><b>Dallo stacco</b> conta solo il volo: in quel momento sei già sulle punte. <b>Da in piedi</b> aggiunge quel tratto, partendo da quando hai i talloni a terra, ed è più vicino al salto misurato toccando un muro. È una stima ricavata dalla salita del bacino nel video, non ancora verificata su salti reali.</p><p>Il riconoscimento automatico è stato provato su video simulati, non ancora confrontato con una pedana di forza. Per questo l'ultima parola spetta ai due fotogrammi che confermi tu.</p></details>
+  </section>
+
+  <section class="log" id="log" hidden>
+    <h2>Tentativi</h2><ul id="list"></ul>
+    <button class="quiet" id="copy">Copia i dati per un foglio di calcolo</button>
+  </section>
+</main>
+
+<main id="camera" hidden>
+  <div class="view"><video id="live" playsinline muted autoplay></video><div id="count" aria-live="assertive"></div></div>
+  <div class="panel">
+    <p id="camMsg">Inquadra lo spazio in cui salterai. Dopo l'avvio parte il conto alla rovescia, poi un segnale acustico: da lì registro 8 secondi.</p>
+    <p id="camFps" class="alert"></p>
+    <div class="row"><label for="delay">Conto alla rovescia</label><select id="delay"><option value="5">5 secondi</option><option value="10" selected>10 secondi</option><option value="15">15 secondi</option></select></div>
+    <div class="row"><button class="main" id="start">Avvia</button><button class="alt" id="flip">Gira fotocamera</button><button class="alt" id="camBack">Indietro</button></div>
+  </div>
+</main>
+
+<main id="review" hidden>
+  <div class="view" id="stage"><video id="vid" playsinline muted preload="auto"></video><canvas id="cv"></canvas>
+    <button id="zoom" class="chip">Tutta l'immagine</button>
+    <div id="busy"><p id="busyMsg"></p><progress id="bar" max="1" value="0"></progress><button class="alt" id="skip">Faccio a mano</button></div></div>
+  <div class="panel">
+    <p id="msg" role="status"></p>
+    <div class="seg" id="jumps" role="group" aria-label="Salto da misurare"></div>
+    <div class="seg big" id="which" role="group" aria-label="Momento da regolare"><button data-w="0" aria-pressed="true">Stacco</button><button data-w="1" aria-pressed="false">Atterraggio</button></div>
+    <p id="hint"></p>
+    <input type="range" id="pos" min="0" step="1" aria-label="Fotogramma">
+    <div class="steps"><button data-s="-10" aria-label="Indietro di 10 fotogrammi">−10</button><button data-s="-1" aria-label="Indietro di un fotogramma">−1</button><button data-s="1" aria-label="Avanti di un fotogramma">+1</button><button data-s="10" aria-label="Avanti di 10 fotogrammi">+10</button></div>
+    <div id="result" aria-live="polite"></div>
+    <div class="row"><label for="speed">Velocità del video</label><select id="speed"><option value="1">Normale</option><option value="2">Rallentato 2×</option><option value="4">Rallentato 4×</option><option value="8">Rallentato 8×</option><option value="16">Rallentato 16×</option><option value="32">Rallentato 32×</option></select></div>
+    <div class="row"><label for="type">Tipo di salto</label><select id="type"><option value="libere">Braccia libere</option><option value="fianchi">Mani sui fianchi</option></select></div>
+    <div class="row"><button class="main" id="save">Salva il salto</button><button class="alt" id="back">Chiudi</button></div>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

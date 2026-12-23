@@ -1,0 +1,71 @@
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(vendor/barlow-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(vendor/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(vendor/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1210);--ink:light-dark(#241512,#f7ebe6);--track:light-dark(#b8371f,#e8694c);--field:light-dark(#b8371f,#7a2110);--deep:light-dark(#98290f,#5c170a);--beam:light-dark(#fbe3da,#3a201a);--shade:light-dark(#e9cfc6,#0e0807);--gold:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:clamp(32px,5vw,42px)}h3{font-size:24px}
+p{max-width:66ch;margin:8px 0}
+section{padding:28px max(16px,calc((100vw - 1080px)/2))}
+button,select{font:600 17px/1.2 Barlow,system-ui,sans-serif;min-height:48px;border-radius:8px;border:2px solid currentColor;padding:8px 16px;background:none;color:inherit;cursor:pointer}
+select{background:var(--bg);color:var(--ink);font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.main{background:var(--field);border-color:var(--field);color:#fff;flex:1 1 180px}
+.wall{background:var(--field);color:#fff;padding-top:20px}
+.wall header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.wall .main{background:var(--gold);border-color:var(--gold);color:#241512}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg:empty{display:none}
+.seg button{min-height:44px;padding:6px 12px;font-size:16px}
+.seg.big button{flex:1}
+.wall .seg button[aria-pressed=true]{background:#fff;color:#8c2712;border-color:#fff}
+.panel .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.score{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 28px;margin:14px 0 6px;min-height:92px}
+.score strong{font:700 clamp(84px,20vw,132px)/.8 "Barlow Condensed",Impact,sans-serif}
+.score strong small{font-size:.36em;margin-left:.12em}
+.score p{margin:0;font-size:17px}
+.score .empty{font:700 clamp(34px,8vw,52px)/1.05 "Barlow Condensed",Impact,sans-serif;max-width:16ch}
+.board{position:relative;margin:14px 0 18px}
+.board svg{display:block;width:100%;height:270px;overflow:visible}
+.board text{font:600 14px Barlow,sans-serif;fill:#fff}
+.board .hit{fill:transparent;cursor:pointer}
+.tip{position:absolute;background:#fff;color:#241512;padding:6px 10px;border-radius:6px;font-size:14px;line-height:1.35;pointer-events:none;width:max-content;max-width:180px}
+.go,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.go button{flex:1 1 180px;min-height:56px;font-size:19px}
+.note{font-size:15px}
+.how svg{width:100%;max-width:760px;height:auto;display:block;margin:14px 0}
+.how svg text{font:600 28px Barlow,sans-serif;fill:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px;margin-bottom:40px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:14px 0}
+.bars i{display:block;height:20px;background:var(--track);border-radius:0 4px 4px 0;flex:none}
+.bars div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.log{padding-top:0;padding-bottom:48px}
+ul{list-style:none;margin:12px 0;padding:0}
+li{display:flex;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--shade)}
+li b{font:700 34px/1 "Barlow Condensed",sans-serif;flex:0 0 92px;white-space:nowrap}li b small{font-size:.55em}
+li span{flex:1;font-size:15px;line-height:1.35}
+.quiet{font-size:16px}
+#camera,#review{display:grid;min-height:100dvh;grid-template-rows:auto 1fr}
+.view{position:relative;background:#120b09;height:42dvh;overflow:hidden}
+.view video,.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.chip{position:absolute;right:10px;top:10px;background:#120b09cc;color:#fff;font-size:15px;min-height:44px}
+#busy{position:absolute;inset:0;background:#120b09d9;color:#fff;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center}
+progress{width:min(70vw,320px);height:12px;accent-color:var(--gold)}
+#count{position:absolute;inset:0;display:grid;place-items:center;font:700 min(46vw,34dvh)/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 2px 14px #000;pointer-events:none}
+.panel{padding:14px 16px 28px;display:grid;gap:10px;align-content:start;width:100%;max-width:680px;margin:auto;margin-top:0}
+.panel p{margin:0}.panel p:empty{display:none}
+#msg{font-weight:600}#hint{font-size:16px}
+.row label{flex:1 1 140px}.row select{flex:1 1 170px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--track)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#result{border-block:3px solid var(--track);padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;min-height:86px}
+#result strong{font:700 68px/.9 "Barlow Condensed",sans-serif}#result strong small{font-size:.4em}
+#result div{flex:1 1 170px;font-size:16px;line-height:1.4}#result .warn{flex:1 1 100%;font-weight:600;color:var(--track)}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+@media(min-width:900px){#camera,#review{grid-template:1fr/1fr minmax(380px,460px);height:100dvh}.view{height:100dvh}.panel{overflow:auto;max-height:100dvh}}
+.alert{font-weight:600;color:var(--track)}
+.wall #mode{margin-top:12px}
